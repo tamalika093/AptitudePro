@@ -318,6 +318,40 @@ def category_page(category):
 # =====================================
 
 
+def get_question_template(question):
+    """
+    Generate a normalized question template.
+
+    Questions with identical wording structures but different
+    numerical values receive the same template key.
+    """
+
+    normalized = question.casefold()
+
+    # Replace numerical values with a common placeholder.
+    normalized = re.sub(
+        r"(?<!\w)\d+(?:,\d{3})*(?:\.\d+)?(?!\w)",
+        " numbertoken ",
+        normalized
+    )
+
+    # Remove punctuation.
+    normalized = re.sub(
+        r"[^\w\s]",
+        " ",
+        normalized
+    )
+
+    # Standardize whitespace.
+    normalized = re.sub(
+        r"\s+",
+        " ",
+        normalized
+    ).strip()
+
+    return normalized
+
+
 
 def start_quiz(category, mode, topic=None):
 
@@ -329,20 +363,27 @@ def start_quiz(category, mode, topic=None):
         return redirect(url_for("dashboard"))
 
     if mode == "practice":
+
         valid_topics = [
-            item["slug"] for item in CATEGORIES[category]["topics"]
+            item["slug"]
+            for item in CATEGORIES[category]["topics"]
         ]
 
         if topic not in valid_topics:
             flash("Topic not found.", "error")
-            return redirect(url_for("category_page", category=category))
+            return redirect(
+                url_for("category_page", category=category)
+            )
 
     conn = get_db_connection()
 
     try:
+
         if mode == "practice":
+
             rows = conn.execute("""
-                SELECT * FROM questions
+                SELECT *
+                FROM questions
                 WHERE category = ?
                   AND topic = ?
                   AND is_active = 1
@@ -350,8 +391,10 @@ def start_quiz(category, mode, topic=None):
             """, (category, topic)).fetchall()
 
         else:
+
             rows = conn.execute("""
-                SELECT * FROM questions
+                SELECT *
+                FROM questions
                 WHERE category = ?
                   AND is_active = 1
                 ORDER BY RANDOM()
@@ -361,52 +404,60 @@ def start_quiz(category, mode, topic=None):
         conn.close()
 
     selected_questions = []
-    seen_questions = set()
+
+    # Track question templates rather than only exact wording.
+    seen_templates = set()
 
     for row in rows:
 
-        # Normalize question wording to detect duplicates.
-        normalized_question = row["question"].casefold()
-        normalized_question = re.sub(
-            r"[^\w\s]", "", normalized_question
+        template = get_question_template(
+            row["question"]
         )
-        normalized_question = re.sub(
-            r"\s+", " ", normalized_question
-        ).strip()
 
-        # Skip empty or repeated questions.
-        if not normalized_question:
+        # Ignore empty questions.
+        if not template:
             continue
 
-        if normalized_question in seen_questions:
+        # Skip questions using a template already selected.
+        if template in seen_templates:
             continue
 
-        seen_questions.add(normalized_question)
+        seen_templates.add(template)
+
+        try:
+            options = json.loads(row["options"])
+        except (json.JSONDecodeError, TypeError):
+            continue
 
         selected_questions.append({
             "id": row["id"],
             "category": row["category"],
             "topic": row["topic"],
             "question": row["question"],
-            "options": json.loads(row["options"]),
+            "options": options,
             "answer": row["answer"],
             "explanation": row["explanation"]
         })
 
-        # Maximum 15 unique questions per quiz.
-        if len(selected_questions) == 15:
+        # Maximum 15 questions per quiz.
+        if len(selected_questions) >= 15:
             break
 
     if not selected_questions:
+
         flash(
             "No approved questions are available for this selection yet.",
             "error"
         )
-        return redirect(url_for("category_page", category=category))
 
-    # Store only unique question IDs in the session.
+        return redirect(
+            url_for("category_page", category=category)
+        )
+
+    # Save the selected question IDs in the session.
     session["active_question_ids"] = [
-        question["id"] for question in selected_questions
+        question["id"]
+        for question in selected_questions
     ]
 
     session["quiz_category"] = category
@@ -420,8 +471,12 @@ def start_quiz(category, mode, topic=None):
         category_title=CATEGORIES[category]["title"],
         mode=mode,
         topic=topic,
-        duration=max(60, len(selected_questions) * 60)
+        duration=max(
+            60,
+            len(selected_questions) * 60
+        )
     )
+
 
 
 
