@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Manage Questions | AptitudePro</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f7fb;
+            color: #1f2937;
+        }
+
+        header {
+            background: #172554;
+            color: white;
+            padding: 18px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        header a {
+            color: white;
+            text-decoration: none;
+            margin-left: 15px;
+        }
+
+        main {
+            max-width: 1200px;
+            width: 92%;
+            margin: 30px auto;
+        }
+
+        h1 {
+            font-size: 26px;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            color: #64748b;
+            margin-bottom: 22px;
+        }
+
+        .tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 22px;
+        }
+
+        .tab {
+            padding: 10px 16px;
+            background: white;
+            border: 1px solid #dbe2ea;
+            border-radius: 7px;
+            text-decoration: none;
+            color: #334155;
+        }
+
+        .tab.active {
+            background: #2563eb;
+            color: white;
+            border-color: #2563eb;
+        }
+
+        .filters {
+            background: white;
+            padding: 18px;
+            border-radius: 10px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 22px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+        }
+
+        input, select {
+            padding: 11px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            font-size: 14px;
+        }
+
+        input {
+            flex: 1;
+            min-width: 190px;
+        }
+
+        select {
+            min-width: 190px;
+            background: white;
+        }
+
+        button {
+            padding: 11px 20px;
+            background: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .summary {
+            margin-bottom: 16px;
+            color: #64748b;
+        }
+
+        .question-card {
+            background: white;
+            border-radius: 10px;
+            padding: 22px;
+            margin-bottom: 18px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            border: 1px solid #e5e7eb;
+        }
+
+        .question-top {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 15px;
+        }
+
+        .question-id {
+            color: #64748b;
+            font-size: 13px;
+        }
+
+        .question-text {
+            font-size: 17px;
+            font-weight: bold;
+            line-height: 1.6;
+            margin-bottom: 16px;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+        }
+
+        .metadata {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 17px;
+        }
+
+        .tag {
+            background: #eff6ff;
+            color: #1d4ed8;
+            padding: 6px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+        }
+
+        .options {
+            margin-bottom: 17px;
+        }
+
+        .options p {
+            padding: 8px 10px;
+            margin: 5px 0;
+            background: #f8fafc;
+            border-radius: 5px;
+            line-height: 1.5;
+        }
+
+        .answer {
+            color: #15803d;
+            font-weight: bold;
+            margin-bottom: 12px;
+        }
+
+        .explanation {
+            background: #f0fdf4;
+            border-left: 3px solid #16a34a;
+            padding: 12px;
+            border-radius: 5px;
+            line-height: 1.6;
+            margin-bottom: 15px;
+            overflow-wrap: anywhere;
+        }
+
+        .source {
+            font-size: 12px;
+            color: #64748b;
+            overflow-wrap: anywhere;
+        }
+
+        .empty {
+            background: white;
+            padding: 35px;
+            border-radius: 10px;
+            text-align: center;
+            color: #64748b;
+        }
+
+        .pagination {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            align-items: center;
+            margin: 28px 0;
+        }
+
+        .pagination a {
+            text-decoration: none;
+            background: white;
+            padding: 10px 15px;
+            border-radius: 6px;
+            color: #2563eb;
+            border: 1px solid #dbe2ea;
+        }
+
+        .pagination span {
+            color: #64748b;
+        }
+
+        @media (max-width: 600px) {
+            header {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            header a {
+                margin-left: 0;
+                margin-right: 12px;
+            }
+
+            .question-card {
+                padding: 16px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <strong>AptitudePro Admin</strong>
+
+    <nav>
+        <a href="{{ url_for('admin_dashboard') }}">Admin Dashboard</a>
+        <a href="{{ url_for('dashboard') }}">Student Dashboard</a>
+        <a href="{{ url_for('logout') }}">Logout</a>
+    </nav>
+</header>
+
+<main>
+
+    <h1>Question Management</h1>
+
+    <p class="subtitle">
+        Review and organize your AptitudePro question bank.
+    </p>
+
+    <div class="tabs">
+        <a class="tab {% if status == 'pending' %}active{% endif %}"
+           href="{{ url_for('admin_questions', status='pending', category=category, search=search) }}">
+            Pending
+        </a>
+
+        <a class="tab {% if status == 'approved' %}active{% endif %}"
+           href="{{ url_for('admin_questions', status='approved', category=category, search=search) }}">
+            Approved
+        </a>
+
+        <a class="tab {% if status == 'rejected' %}active{% endif %}"
+           href="{{ url_for('admin_questions', status='rejected', category=category, search=search) }}">
+            Rejected
+        </a>
+    </div>
+
+    <form class="filters" method="GET"
+          action="{{ url_for('admin_questions') }}">
+
+        <input type="hidden" name="status" value="{{ status }}">
+
+        <input
+            type="text"
+            name="search"
+            placeholder="Search question text or ID..."
+            value="{{ search }}"
+        >
+
+        <select name="category">
+            <option value="">All categories</option>
+
+            {% for slug, data in categories.items() %}
+                <option value="{{ slug }}"
+                    {% if category == slug %}selected{% endif %}>
+                    {{ data.title }}
+                </option>
+            {% endfor %}
+        </select>
+
+        <button type="submit">Apply Filters</button>
+    </form>
+
+    <p class="summary">
+        Showing {{ questions|length }} of {{ total }} {{ status }} questions.
+    </p>
+
+    {% if questions %}
+
+        {% for question in questions %}
+
+            <article class="question-card">
+
+                <div class="question-top">
+                    <span class="question-id">
+                        Question ID: {{ question.id }}
+                    </span>
+                </div>
+
+                <div class="metadata">
+                    <span class="tag">
+                        {{ categories.get(question.category, {}).get('title', question.category) }}
+                    </span>
+
+                    <span class="tag">
+                        {{ question.topic or 'Unassigned topic' }}
+                    </span>
+
+                    <span class="tag">
+                        {{ question.difficulty|title }}
+                    </span>
+
+                    <span class="tag">
+                        {{ question.review_status|title }}
+                    </span>
+                </div>
+
+                <div class="question-text">{{ question.question }}</div>
+
+                <div class="options">
+                    <strong>Options</strong>
+
+                    {% for key, value in question.options_data.items() %}
+                        <p>
+                            <strong>{{ key }}.</strong> {{ value }}
+                        </p>
+                    {% else %}
+                        <p>No valid options found.</p>
+                    {% endfor %}
+                </div>
+
+                <p class="answer">
+                    Correct answer: {{ question.answer }}
+                </p>
+
+                <strong>Explanation</strong>
+
+                <div class="explanation">
+                    {{ question.explanation or 'No explanation provided.' }}
+                </div>
+
+                <p class="source">
+                    Source: {{ question.source or 'Unknown' }}
+                    {% if question.created_at %}
+                        | Added: {{ question.created_at }}
+                    {% endif %}
+                </p>
+
+            </article>
+
+        {% endfor %}
+
+        <div class="pagination">
+
+            {% if page > 1 %}
+                <a href="{{ url_for('admin_questions',
+                    status=status,
+                    category=category,
+                    search=search,
+                    page=page-1) }}">
+                    Previous
+                </a>
+            {% endif %}
+
+            <span>Page {{ page }} of {{ total_pages }}</span>
+
+            {% if page < total_pages %}
+                <a href="{{ url_for('admin_questions',
+                    status=status,
+                    category=category,
+                    search=search,
+                    page=page+1) }}">
+                    Next
+                </a>
+            {% endif %}
+
+        </div>
+
+    {% else %}
+
+        <div class="empty">
+            <h3>No questions found</h3>
+            <p>Try changing your search or filters.</p>
+        </div>
+
+    {% endif %}
+
+</main>
+
+</body>
+</html>

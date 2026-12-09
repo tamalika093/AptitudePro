@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{{ data.title }} | AptitudePro</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/category.css') }}">
+</head>
+
+<body class="category-{{ category }}">
+
+<div class="page-wrapper">
+
+    <!-- NAVIGATION -->
+    <nav class="main-nav">
+        <a href="/" class="logo">Aptitude<span>Pro</span></a>
+
+        <div class="nav-right">
+            <a href="{{ url_for('dashboard') }}">Dashboard</a>
+            <a href="{{ url_for('logout') }}" class="logout-link">Logout</a>
+        </div>
+    </nav>
+
+
+    <main class="main-container">
+
+        <!-- CATEGORY HERO -->
+        <section class="category-hero">
+
+            <div class="hero-background-shape shape-one"></div>
+            <div class="hero-background-shape shape-two"></div>
+
+            <div class="hero-content">
+
+                <div class="hero-breadcrumb">
+                    <a href="{{ url_for('dashboard') }}">Dashboard</a>
+                    <i data-lucide="chevron-right"></i>
+                    <span>{{ data.title }}</span>
+                </div>
+
+                <div class="hero-label">
+                    <span class="label-dot"></span>
+                    YOUR LEARNING JOURNEY
+                </div>
+
+                <h1>{{ data.title }}</h1>
+
+                <p class="hero-description">
+                    {{ data.description }}
+                    Choose a topic, practise at your own pace,
+                    and build confidence with every attempt.
+                </p>
+
+                <div class="hero-actions">
+
+                    <a href="#topics" class="hero-primary-btn">
+                        Explore Topics
+                        <i data-lucide="arrow-down"></i>
+                    </a>
+
+                    <a href="{{ url_for('comprehensive_test', category=category) }}"
+                       class="hero-secondary-btn">
+                        <i data-lucide="clipboard-check"></i>
+                        Take Assessment
+                    </a>
+
+                </div>
+
+                <div class="hero-trust-line">
+                    <i data-lucide="check-circle-2"></i>
+                    <span>Learn at your own pace. Improve with practice.</span>
+                </div>
+
+            </div>
+
+
+            <!-- CATEGORY-SPECIFIC VISUAL -->
+            <div class="hero-visual">
+
+                {% if category == "quantitative" %}
+
+                <div class="subject-visual">
+
+                    <div class="visual-heading">
+                        <i data-lucide="calculator"></i>
+                        <span>QUICK FORMULA BOARD</span>
+                    </div>
+
+                    <div class="formula-main">
+                        <span>Percentage</span>
+                        <strong>Value / Total × 100</strong>
+                    </div>
+
+                    <div class="formula-grid">
+
+                        <div class="formula-tile">
+                            <span>Profit</span>
+                            <strong>SP − CP</strong>
+                        </div>
+
+                        <div class="formula-tile">
+                            <span>Average</span>
+                            <strong>Sum / Count</strong>
+                        </div>
+
+                        <div class="formula-tile">
+                            <span>Speed</span>
+                            <strong>Distance / Time</strong>
+                        </div>
+
+                        <div class="formula-tile">
+                            <span>Interest</span>
+                            <strong>P × R × T / 100</strong>
+                        </div>
+
+                    </div>
+
+                    <div class="visual-note">
+                        <i data-lucide="lightbulb"></i>
+                        Think logically. Calculate accurately.
+                    </div>
+
+                </div>
+
+
+                {% elif category == "reasoning" %}
+
+                <div class="subject-visual">
+
+                    <div class="visual-heading">
+                        <i data-lucide="brain-circuit"></i>
+                        <span>FIND THE PATTERN</span>
+                    </div>
+
+                    <div class="pattern-question">
+                        Complete the sequence
+                    </div>
+
+                    <div class="pattern-sequence">
+                        <span>2</span>
+                        <i data-lucide="arrow-right"></i>
+                        <span>4</span>
+                        <i data-lucide="arrow-right"></i>
+                        <span>8</span>
+                        <i data-lucide="arrow-right"></i>
+                        <strong>?</strong>
+                    </div>
+
+                    <div class="pattern-options">
+                        <span>10</span>
+                        <span>12</span>
+                        <span class="correct-option">16 <i data-lucide="check"></i></span>
+                        <span>18</span>
+                    </div>
+
+                    <div class="visual-note">
+                        <i data-lucide="puzzle"></i>
+                        Observe. Analyse. Solve.
+                    </div>
+
+                </div>
+
+
+                {% elif category == "verbal" %}
+
+                <div class="subject-visual">
+
+                    <div class="visual-heading">
+                        <i data-lucide="book-open"></i>
+                        <span>WORD OF THE DAY</span>
+                    </div>
+
+                    <div class="word-main">
+                        <span class="word-label">VOCABULARY</span>
+                        <strong>Eloquent</strong>
+                        <span class="pronunciation">/ˈel.ə.kwənt/</span>
+                    </div>
+
+                    <div class="word-meaning">
+                        <span>MEANING</span>
+                        <p>Fluent or persuasive in speaking or writing.</p>
+                    </div>
+
+                    <div class="word-example">
+                        <i data-lucide="quote"></i>
+                        "She gave an eloquent presentation."
+                    </div>
+
+                    <div class="visual-note">
+                        <i data-lucide="book-mark"></i>
+                        Learn words. Express better.
+                    </div>
+
+                </div>
+
+                {% endif %}
+
+            </div>
+
+        </section>
+        <!-- END CATEGORY HERO -->
+
+
+        <!-- TOPIC EXPLORER -->
+        <section class="topics-section" id="topics">
+
+            <div class="section-top">
+
+                <div>
+                    <div class="section-eyebrow">LEARN STEP BY STEP</div>
+
+                    <h2>Explore Topics</h2>
+
+                    <p>
+                        Choose what you want to practise today.
+                        Every topic is a step towards improvement.
+                    </p>
+                </div>
+
+            </div>
+
+
+            <!-- TOPIC SEARCH -->
+            <div class="topic-toolbar">
+
+                <div class="search-box">
+                    <i data-lucide="search"></i>
+
+                    <input
+                        type="text"
+                        id="topicSearch"
+                        placeholder="Search a topic..."
+                        aria-label="Search topics"
+                    >
+
+                    <kbd>/</kbd>
+                </div>
+
+                <span class="toolbar-hint">
+                    Select a topic to start practising
+                </span>
+
+            </div>
+
+
+            <!-- TOPIC CARDS -->
+            <div class="topics-grid" id="topicsGrid">
+
+                {% for topic in data.topics %}
+
+                <a class="topic-card"
+                   href="{{ url_for('topic_practice', category=category, topic=topic.slug) }}"
+                   data-topic="{{ topic.name|lower }}">
+
+                    <div class="topic-card-top">
+
+                        <span class="topic-number">
+                            {{ "%02d"|format(loop.index) }}
+                        </span>
+
+                        <span class="topic-card-icon">
+                            <i data-lucide="{{ topic.icon }}"></i>
+                        </span>
+
+                    </div>
+
+                    <div class="topic-card-info">
+                        <h3>{{ topic.name }}</h3>
+                        <p>Explore and practise</p>
+                    </div>
+
+                    <div class="topic-card-bottom">
+                        <span>Start Practice</span>
+                        <i data-lucide="arrow-up-right"></i>
+                    </div>
+
+                </a>
+
+                {% endfor %}
+
+            </div>
+
+
+            <!-- NO SEARCH RESULTS -->
+            <div class="no-topics" id="noTopics">
+                <i data-lucide="search-x"></i>
+                <h3>No topics found</h3>
+                <p>Try searching with a different keyword.</p>
+            </div>
+
+        </section>
+
+
+        <!-- COMPREHENSIVE TEST -->
+        <section class="assessment-section">
+
+            <div class="assessment-card">
+
+                <div class="assessment-decoration decoration-one"></div>
+                <div class="assessment-decoration decoration-two"></div>
+
+                <div class="assessment-content">
+
+                    <div class="assessment-label">
+                        <i data-lucide="award"></i>
+                        READY FOR A CHALLENGE?
+                    </div>
+
+                    <h2>
+                        Put Your Knowledge<br>
+                        to the Test.
+                    </h2>
+
+                    <p>
+                        Go beyond individual topics. Take a
+                        Comprehensive Test covering multiple areas
+                        of {{ data.title }} and evaluate your preparation.
+                    </p>
+
+                    <a href="{{ url_for('comprehensive_test', category=category) }}"
+                       class="assessment-button">
+                        Start Comprehensive Test
+                        <i data-lucide="arrow-up-right"></i>
+                    </a>
+
+                </div>
+
+
+                <div class="assessment-visual">
+
+                    <div class="assessment-circle"></div>
+
+                    <div class="assessment-icon-card">
+                        <i data-lucide="clipboard-check"></i>
+                        <span>COMPREHENSIVE</span>
+                        <strong>Assessment</strong>
+                    </div>
+
+                    <div class="assessment-mini-icon">
+                        <i data-lucide="check"></i>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+
+<script src="https://unpkg.com/lucide@latest"></script>
+
+<script>
+    lucide.createIcons();
+
+    // Topic search
+    const searchInput = document.getElementById("topicSearch");
+    const topicCards = document.querySelectorAll(".topic-card");
+    const noTopics = document.getElementById("noTopics");
+
+    searchInput.addEventListener("input", function () {
+
+        const searchValue = this.value.toLowerCase().trim();
+        let visibleCount = 0;
+
+        topicCards.forEach(function (card) {
+
+            const topicName = card.dataset.topic;
+            const matches = topicName.includes(searchValue);
+
+            card.style.display = matches ? "flex" : "none";
+
+            if (matches) {
+                visibleCount++;
+            }
+
+        });
+
+        noTopics.style.display =
+            visibleCount === 0 ? "flex" : "none";
+
+    });
+
+
+    // Press "/" to focus the search field
+    document.addEventListener("keydown", function (event) {
+
+        if (
+            event.key === "/" &&
+            document.activeElement.tagName !== "INPUT" &&
+            document.activeElement.tagName !== "TEXTAREA"
+        ) {
+            event.preventDefault();
+            searchInput.focus();
+        }
+
+        if (event.key === "Escape") {
+
+            searchInput.value = "";
+
+            searchInput.dispatchEvent(
+                new Event("input")
+            );
+
+            searchInput.blur();
+        }
+
+    });
+
+</script>
+
+</body>
+</html>

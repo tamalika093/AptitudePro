@@ -1,0 +1,59 @@
+<footer class="site-footer">
+    <div class="footer-container">
+
+        <div class="footer-main">
+
+            <!-- Brand -->
+            <div class="footer-brand">
+                <a href="{{ url_for('home') }}" class="footer-logo">
+                    <span class="logo-icon">A</span>
+                    <span>Aptitude<span class="logo-highlight">Pro</span></span>
+                </a>
+
+                <p>
+                    Sharpen your skills, strengthen your concepts,
+                    and prepare yourself for success with AptitudePro.
+                </p>
+            </div>
+
+            <!-- Quick Links -->
+            <div class="footer-column">
+                <h3>Quick Links</h3>
+                <a href="{{ url_for('home') }}">Home</a>
+                <a href="{{ url_for('dashboard') }}">Dashboard</a>
+                <a href="{{ url_for('quiz_history') }}">Quiz History</a>
+            </div>
+
+            <!-- Categories -->
+            <div class="footer-column">
+                <h3>Practice</h3>
+                <a href="{{ url_for('category_page', category='quantitative') }}">
+                    Quantitative Aptitude
+                </a>
+                <a href="{{ url_for('category_page', category='reasoning') }}">
+                    Logical Reasoning
+                </a>
+                <a href="{{ url_for('category_page', category='verbal') }}">
+                    Verbal Ability
+                </a>
+            </div>
+
+            <!-- Support -->
+            <div class="footer-column">
+                <h3>About</h3>
+                <a href="{{ url_for('home') }}#features">Our Features</a>
+                <a href="mailto:support@aptitudepro.com">Contact Us</a>
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            <p>
+                © {{ now.year }} AptitudePro. All rights reserved.
+            </p>
+
+            <p>Learn. Practice. Excel.</p>
+        </div>
+
+    </div>
+</footer>

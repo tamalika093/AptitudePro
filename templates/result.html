@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz Results | AptitudePro</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/quiz.css') }}">
+</head>
+
+<body>
+
+<div class="result-page">
+
+    <header class="quiz-header">
+        <a href="/" class="logo">Aptitude<span>Pro</span></a>
+
+        <a href="{{ url_for('dashboard') }}" class="back-dashboard">
+            Dashboard
+        </a>
+    </header>
+
+
+    <main class="result-container">
+
+        <section class="result-summary">
+
+            <div class="result-icon">
+                <i data-lucide="trophy"></i>
+            </div>
+
+            <p class="eyebrow">ASSESSMENT COMPLETED</p>
+
+            <h1>Your Results</h1>
+
+            <p class="result-subtitle">
+                {{ category_title }} ·
+                {% if mode == "practice" %}
+                    Topic-wise Practice
+                {% else %}
+                    Comprehensive Test
+                {% endif %}
+            </p>
+
+            <div class="score-circle"
+                 style="--score: {{ percentage }}">
+
+                <div class="score-circle-inner">
+                    <strong>{{ percentage }}%</strong>
+                    <span>Your Score</span>
+                </div>
+
+            </div>
+
+            <div class="result-stats">
+
+                <div class="result-stat">
+                    <strong>{{ score }}/{{ total }}</strong>
+                    <span>Correct Answers</span>
+                </div>
+
+                <div class="result-stat">
+                    <strong>{{ total - score }}</strong>
+                    <span>Incorrect Answers</span>
+                </div>
+
+                <div class="result-stat">
+                    <strong>{{ total }}</strong>
+                    <span>Total Questions</span>
+                </div>
+
+            </div>
+
+            <p class="performance-message">
+                {% if percentage >= 80 %}
+                    Excellent work! You have performed very well.
+                {% elif percentage >= 60 %}
+                    Good effort! Keep practising to improve further.
+                {% elif percentage >= 40 %}
+                    You're making progress. Review the explanations and try again.
+                {% else %}
+                    Keep learning and practising. Every attempt helps you improve.
+                {% endif %}
+            </p>
+
+            <div class="result-actions">
+
+                <a href="{{ url_for('category_page', category=category) }}"
+                    class="result-primary-btn">
+                    Back to Category
+                </a>
+
+                <a href="{{ url_for('dashboard') }}"
+                   class="result-secondary-btn">
+                    Dashboard
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <section class="answer-review">
+
+            <div class="review-heading">
+                <div>
+                    <p class="eyebrow">LEARN FROM YOUR ATTEMPT</p>
+                    <h2>Answer Review</h2>
+                </div>
+
+                <span>{{ total }} Questions</span>
+            </div>
+
+
+            {% for item in answers %}
+
+            <article class="review-card">
+
+                <div class="review-question-top">
+
+                    <span class="review-number">
+                        QUESTION {{ "%02d"|format(loop.index) }}
+                    </span>
+
+                    {% if item.is_correct %}
+                        <span class="answer-status correct">
+                            <i data-lucide="check-circle"></i>
+                            Correct
+                        </span>
+                    {% else %}
+                        <span class="answer-status incorrect">
+                            <i data-lucide="x-circle"></i>
+                            Incorrect
+                        </span>
+                    {% endif %}
+
+                </div>
+
+                <h3>{{ item.question }}</h3>
+
+                <div class="review-options">
+
+                    {% for key, option in item.options.items() %}
+
+                    <div class="review-option
+                        {% if key == item.answer %}correct-option{% endif %}
+                        {% if key == item.selected and not item.is_correct %}wrong-option{% endif %}">
+
+                        <span class="review-letter">{{ key }}</span>
+                        <span>{{ option }}</span>
+
+                        {% if key == item.answer %}
+                            <i data-lucide="check"></i>
+                        {% elif key == item.selected and not item.is_correct %}
+                            <i data-lucide="x"></i>
+                        {% endif %}
+
+                    </div>
+
+                    {% endfor %}
+
+                </div>
+
+                {% if not item.selected %}
+                    <p class="your-answer">
+                        You did not select an answer.
+                    </p>
+                {% endif %}
+
+                <div class="explanation-box">
+                    <strong>
+                        <i data-lucide="lightbulb"></i>
+                        Explanation
+                    </strong>
+
+                    <p>{{ item.explanation }}</p>
+                </div>
+
+            </article>
+
+            {% endfor %}
+
+        </section>
+
+    </main>
+
+</div>
+
+<script src="https://unpkg.com/lucide@latest"></script>
+<script>
+    lucide.createIcons();
+</script>
+
+</body>
+</html>

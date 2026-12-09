@@ -1,0 +1,1012 @@
+/* =========================================
+   1. GLOBAL STYLES
+========================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f8f9ff;
+    color: #20213a;
+    overflow-x: hidden;
+}
+
+a {
+    text-decoration: none;
+}
+
+
+/* =========================================
+   2. NAVIGATION BAR
+========================================= */
+
+.navbar {
+    min-height: 80px;
+    padding: 0 8%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #ffffff;
+    position: relative;
+    z-index: 10;
+}
+
+.logo {
+    font-size: 27px;
+    font-weight: 700;
+    color: #20213a;
+    letter-spacing: -1px;
+}
+
+.logo span {
+    color: #6558e8;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 35px;
+}
+
+.nav-links a {
+    color: #555;
+    font-size: 15px;
+    transition: color 0.3s ease;
+}
+
+.nav-links a:hover {
+    color: #6558e8;
+}
+
+.login-btn {
+    background: #6558e8;
+    color: #ffffff;
+    padding: 13px 27px;
+    border-radius: 9px;
+    font-size: 15px;
+    transition: all 0.3s ease;
+}
+
+.login-btn:hover {
+    background: #5042d0;
+    transform: translateY(-2px);
+}
+
+
+/* =========================================
+   3. HERO SECTION
+========================================= */
+
+.hero {
+    min-height: 570px;
+    padding: 80px 8%;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 50px;
+
+    background: linear-gradient(
+        120deg,
+        #f0efff,
+        #ffffff
+    );
+
+    overflow: hidden;
+}
+
+.hero-content {
+    flex: 1;
+    width: 100%;
+    max-width: 650px;
+}
+
+.tagline {
+    color: #6558e8;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 20px;
+}
+
+.hero h1 {
+    font-size: clamp(38px, 4vw, 54px);
+    line-height: 1.2;
+    letter-spacing: -1.5px;
+    margin-bottom: 22px;
+    color: #20213a;
+}
+
+.hero h1 span {
+    color: #6558e8;
+}
+
+.description {
+    color: #707080;
+    font-size: 16px;
+    line-height: 1.8;
+    max-width: 520px;
+    margin-bottom: 30px;
+}
+
+
+/* =========================================
+   4. HERO BUTTON
+========================================= */
+
+.start-btn {
+    display: inline-block;
+    background: #6558e8;
+    color: #ffffff;
+    padding: 16px 28px;
+    border-radius: 9px;
+    font-size: 15px;
+    font-weight: 700;
+
+    transition: all 0.3s ease;
+}
+
+.start-btn:hover {
+    background: #5042d0;
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(101, 88, 232, 0.2);
+}
+
+
+/* =========================================
+   5. HERO STATISTICS
+========================================= */
+
+.stats {
+    display: flex;
+    align-items: center;
+    gap: 45px;
+    margin-top: 45px;
+    flex-wrap: wrap;
+}
+
+.stats h2 {
+    color: #6558e8;
+    font-size: 26px;
+    margin-bottom: 5px;
+}
+
+.stats p {
+    font-size: 12px;
+    color: #777;
+}
+
+
+/* =========================================
+   6. HERO VISUAL CONTAINER
+========================================= */
+
+.hero-visual {
+    flex: 1;
+    width: 100%;
+    max-width: 530px;
+    min-height: 430px;
+
+    position: relative;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+
+/* =========================================
+   7. QUIZ PREVIEW CARD
+========================================= */
+
+.quiz-preview {
+    width: 350px;
+    max-width: 100%;
+
+    background: #ffffff;
+    border: 1px solid #eeeeF5;
+    border-radius: 20px;
+    padding: 26px;
+
+    box-shadow: 0 25px 70px rgba(48, 39, 120, 0.13);
+
+    position: relative;
+    z-index: 2;
+
+    animation: floatQuiz 5s ease-in-out infinite;
+}
+
+.quiz-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.quiz-label {
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    color: #6558e8;
+    font-weight: 700;
+}
+
+.quiz-header h3 {
+    font-size: 18px;
+    margin-top: 7px;
+    color: #20213a;
+}
+
+.quiz-icon {
+    background: #f0efff;
+    color: #6558e8;
+    padding: 12px;
+    border-radius: 12px;
+}
+
+.quiz-icon svg {
+    width: 25px;
+    height: 25px;
+}
+
+
+/* =========================================
+   8. QUIZ PROGRESS BAR
+========================================= */
+
+.quiz-progress {
+    background: #eeeaff;
+    height: 6px;
+    border-radius: 20px;
+    margin: 24px 0;
+    overflow: hidden;
+}
+
+.quiz-progress div {
+    width: 20%;
+    height: 100%;
+    background: #6558e8;
+    border-radius: 20px;
+
+    animation: progressLoad 2s ease-out;
+}
+
+
+/* =========================================
+   9. QUIZ QUESTION AND ANSWERS
+========================================= */
+
+.question-number {
+    font-size: 10px;
+    letter-spacing: 1px;
+    color: #999;
+    font-weight: 700;
+    margin-bottom: 12px;
+}
+
+.quiz-preview h2 {
+    font-size: 19px;
+    line-height: 1.5;
+    margin-bottom: 20px;
+    color: #20213a;
+}
+
+.answer-option {
+    padding: 12px 14px;
+    border: 1px solid #eeeeF5;
+    border-radius: 9px;
+    margin-bottom: 10px;
+
+    font-size: 13px;
+    color: #555;
+
+    transition: all 0.3s ease;
+}
+
+.answer-option.selected {
+    border-color: #6558e8;
+    background: #f3f1ff;
+    color: #6558e8;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    font-weight: 700;
+}
+
+.answer-option.selected svg {
+    width: 17px;
+    height: 17px;
+}
+
+
+/* =========================================
+   10. QUIZ FOOTER
+========================================= */
+
+.quiz-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    margin-top: 20px;
+    padding-top: 15px;
+
+    border-top: 1px solid #eee;
+
+    color: #888;
+    font-size: 10px;
+}
+
+.quiz-footer span {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.quiz-footer svg {
+    width: 14px;
+    height: 14px;
+}
+
+
+/* =========================================
+   11. FLOATING INFORMATION CARDS
+========================================= */
+
+.floating-card {
+    position: absolute;
+    z-index: 3;
+
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    background: #ffffff;
+    padding: 15px 18px;
+
+    border-radius: 13px;
+
+    box-shadow: 0 12px 35px rgba(40, 35, 90, 0.12);
+}
+
+.floating-card span {
+    font-size: 11px;
+    color: #888;
+}
+
+.floating-card h3 {
+    font-size: 19px;
+    margin-top: 4px;
+    color: #262640;
+}
+
+.floating-icon {
+    width: 40px;
+    height: 40px;
+
+    border-radius: 10px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.floating-icon svg {
+    width: 21px;
+    height: 21px;
+}
+
+
+/* ACCURACY ICON */
+
+.green {
+    background: #e8f8ef;
+    color: #15965a;
+}
+
+
+/* STREAK ICON */
+
+.orange {
+    background: #fff2e5;
+    color: #e58b30;
+}
+
+
+/* FLOATING CARD POSITIONS */
+
+.accuracy-card {
+    top: 55px;
+    right: -5px;
+
+    animation: floatOne 4s ease-in-out infinite;
+}
+
+.streak-card {
+    bottom: 55px;
+    left: -15px;
+
+    animation: floatTwo 5s ease-in-out infinite;
+}
+
+
+/* =========================================
+   12. CATEGORY SECTION
+========================================= */
+
+.categories {
+    padding: 85px 8%;
+    text-align: center;
+    background: #f8f9ff;
+}
+
+.categories h2 {
+    font-size: 35px;
+    color: #20213a;
+    margin-bottom: 45px;
+    letter-spacing: -0.5px;
+}
+
+.category-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+
+/* =========================================
+   13. CATEGORY CARDS
+========================================= */
+
+.category-card {
+    background: #ffffff;
+    padding: 35px 25px;
+
+    border-radius: 15px;
+    text-align: left;
+
+    border: 1px solid #eeeeF5;
+
+    box-shadow: 0 8px 30px rgba(37, 33, 92, 0.04);
+
+    transition: all 0.3s ease;
+}
+
+.category-card:hover {
+    transform: translateY(-7px);
+
+    box-shadow: 0 18px 40px rgba(37, 33, 92, 0.09);
+
+    border-color: #dedaff;
+}
+
+
+/* CATEGORY ICON CONTAINER */
+
+.category-icon {
+    width: 58px;
+    height: 58px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #f0efff;
+    color: #6558e8;
+
+    border-radius: 14px;
+    margin-bottom: 24px;
+}
+
+.category-icon svg {
+    width: 28px;
+    height: 28px;
+    stroke-width: 1.8;
+}
+
+
+/* CATEGORY TITLE */
+
+.category-card h3 {
+    font-size: 19px;
+    color: #20213a;
+    margin-bottom: 15px;
+}
+
+
+/* CATEGORY DESCRIPTION */
+
+.category-card p {
+    color: #777;
+    font-size: 14px;
+    line-height: 1.7;
+    margin-bottom: 20px;
+}
+
+
+/* CATEGORY LINK */
+
+.category-card a {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+
+    color: #6558e8;
+    font-size: 14px;
+    font-weight: 700;
+
+    transition: gap 0.3s ease;
+}
+
+.category-card a:hover {
+    gap: 13px;
+}
+
+.category-card a svg {
+    width: 16px;
+    height: 16px;
+}
+
+
+/* =========================================
+   14. FOOTER
+========================================= */
+
+footer {
+    padding: 28px 8%;
+
+    background: #20213a;
+    color: #ffffff;
+
+    text-align: center;
+    font-size: 14px;
+}
+
+
+/* =========================================
+   15. ANIMATIONS
+========================================= */
+
+@keyframes floatQuiz {
+
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-10px);
+    }
+
+}
+
+
+@keyframes floatOne {
+
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-13px);
+    }
+
+}
+
+
+@keyframes floatTwo {
+
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(12px);
+    }
+
+}
+
+
+@keyframes progressLoad {
+
+    from {
+        width: 0;
+    }
+
+    to {
+        width: 20%;
+    }
+
+}
+
+
+/* =========================================
+   16. TABLET RESPONSIVENESS
+========================================= */
+
+@media (max-width: 1000px) {
+
+    .hero {
+        padding: 70px 6%;
+        gap: 25px;
+    }
+
+    .hero-visual {
+        max-width: 440px;
+    }
+
+    .quiz-preview {
+        width: 310px;
+    }
+
+    .accuracy-card {
+        right: 0;
+    }
+
+    .streak-card {
+        left: 0;
+    }
+
+    .stats {
+        gap: 25px;
+    }
+
+}
+
+
+/* =========================================
+   17. MOBILE RESPONSIVENESS
+========================================= */
+
+@media (max-width: 800px) {
+
+    .navbar {
+        padding: 0 6%;
+    }
+
+    .nav-links {
+        display: none;
+    }
+
+    .hero {
+        flex-direction: column;
+        align-items: flex-start;
+
+        padding: 65px 6%;
+
+        gap: 25px;
+    }
+
+    .hero-content {
+        max-width: 100%;
+    }
+
+    .hero h1 {
+        font-size: 38px;
+    }
+
+    .description {
+        font-size: 14px;
+    }
+
+    .stats {
+        gap: 25px;
+        margin-top: 35px;
+    }
+
+    .hero-visual {
+        width: 100%;
+        max-width: 100%;
+        min-height: 450px;
+
+        margin-top: 15px;
+    }
+
+    .quiz-preview {
+        width: 310px;
+    }
+
+    .accuracy-card {
+        right: 0;
+        top: 25px;
+    }
+
+    .streak-card {
+        left: 0;
+        bottom: 25px;
+    }
+
+    .categories {
+        padding: 65px 6%;
+    }
+
+    .categories h2 {
+        font-size: 29px;
+    }
+
+    .category-container {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+}
+
+
+/* =========================================
+   18. SMALL MOBILE SCREENS
+========================================= */
+
+@media (max-width: 420px) {
+
+    .logo {
+        font-size: 23px;
+    }
+
+    .login-btn {
+        padding: 11px 18px;
+        font-size: 13px;
+    }
+
+    .hero h1 {
+        font-size: 33px;
+    }
+
+    .stats {
+        gap: 18px;
+    }
+
+    .stats h2 {
+        font-size: 22px;
+    }
+
+    .hero-visual {
+        min-height: 410px;
+    }
+
+    .quiz-preview {
+        width: 285px;
+        padding: 20px;
+    }
+
+    .quiz-preview h2 {
+        font-size: 16px;
+    }
+
+    .floating-card {
+        padding: 11px;
+        gap: 8px;
+    }
+
+    .floating-card h3 {
+        font-size: 16px;
+    }
+
+    .floating-card span {
+        font-size: 10px;
+    }
+
+}
+
+
+/* =========================================
+   19. ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+
+}
+
+
+/* =========================================
+   20. WHY CHOOSE APTITUDEPRO SECTION
+========================================= */
+
+.features {
+    padding: 90px 8%;
+    background: #ffffff;
+}
+
+
+/* SECTION HEADING */
+
+.features-heading {
+    text-align: center;
+    max-width: 650px;
+    margin: 0 auto 55px;
+}
+
+.features-heading .tagline {
+    margin-bottom: 18px;
+}
+
+.features-heading h2 {
+    font-size: 38px;
+    line-height: 1.3;
+    color: #20213a;
+    margin-bottom: 18px;
+    letter-spacing: -1px;
+}
+
+.features-heading h2 span {
+    color: #6558e8;
+}
+
+.features-description {
+    color: #777;
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+
+/* FEATURE GRID */
+
+.features-container {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 22px;
+}
+
+
+/* FEATURE CARD */
+
+.feature-card {
+    background: #ffffff;
+    padding: 30px 24px;
+
+    border: 1px solid #eeeeF5;
+    border-radius: 16px;
+
+    box-shadow: 0 8px 30px rgba(37, 33, 92, 0.04);
+
+    transition: all 0.3s ease;
+}
+
+.feature-card:hover {
+    transform: translateY(-7px);
+
+    border-color: #dcd6ff;
+
+    box-shadow: 0 18px 40px rgba(37, 33, 92, 0.09);
+}
+
+
+/* FEATURE ICON */
+
+.feature-icon {
+    width: 55px;
+    height: 55px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 13px;
+    margin-bottom: 24px;
+}
+
+.feature-icon svg {
+    width: 26px;
+    height: 26px;
+    stroke-width: 1.8;
+}
+
+
+/* ICON COLORS */
+
+.purple-icon {
+    background: #f0efff;
+    color: #6558e8;
+}
+
+.green-icon {
+    background: #e8f8ef;
+    color: #15965a;
+}
+
+.orange-icon {
+    background: #fff2e5;
+    color: #e58b30;
+}
+
+.blue-icon {
+    background: #eaf2ff;
+    color: #3675d9;
+}
+
+
+/* FEATURE TITLE */
+
+.feature-card h3 {
+    font-size: 18px;
+    color: #20213a;
+    margin-bottom: 13px;
+}
+
+
+/* FEATURE DESCRIPTION */
+
+.feature-card p {
+    font-size: 13px;
+    line-height: 1.8;
+    color: #777;
+    margin-bottom: 22px;
+}
+
+
+/* FEATURE LINKS */
+
+.feature-card a {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+
+    color: #6558e8;
+    font-size: 13px;
+    font-weight: 700;
+
+    transition: gap 0.3s ease;
+}
+
+.feature-card a:hover {
+    gap: 12px;
+}
+
+.feature-card a svg {
+    width: 15px;
+    height: 15px;
+}
+
+
+/* TABLET RESPONSIVENESS */
+
+@media (max-width: 1000px) {
+
+    .features-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+}
+
+
+/* MOBILE RESPONSIVENESS */
+
+@media (max-width: 600px) {
+
+    .features {
+        padding: 65px 6%;
+    }
+
+    .features-heading h2 {
+        font-size: 30px;
+    }
+
+    .features-description {
+        font-size: 14px;
+    }
+
+    .features-container {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .feature-card {
+        padding: 27px 23px;
+    }
+
+}

@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AptitudePro | Master Your Aptitude</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <div class="logo">Aptitude<span>Pro</span></div>
+
+        <div class="nav-links">
+            <a href="#home">Home</a>
+            <a href="#categories">Categories</a>
+            <a href="#features">Features</a>
+        </div>
+
+        <a href="{{ url_for('login') }}" class="login-btn">Login</a>
+    </nav>
+
+   
+<!-- HERO SECTION -->
+<section class="hero" id="home">
+
+    <div class="hero-content">
+
+        <p class="tagline">YOUR JOURNEY TO SUCCESS STARTS HERE</p>
+
+        <h1>
+            Master Your Aptitude.<br>
+            <span>Unlock Your Future.</span>
+        </h1>
+
+        <p class="description">
+            Improve your problem-solving skills, practise aptitude
+            questions and prepare confidently for placement exams.
+        </p>
+
+        <a href="#categories" class="start-btn">
+            Start Practising →
+        </a>
+
+        <div class="stats">
+            <div>
+                <h2>500+</h2>
+                <p>Practice Questions</p>
+            </div>
+
+            <div>
+                <h2>3</h2>
+                <p>Learning Categories</p>
+            </div>
+
+            <div>
+                <h2>24/7</h2>
+                <p>Learn Anytime</p>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- RIGHT SIDE ANIMATED DASHBOARD -->
+    <div class="hero-visual">
+
+        <div class="quiz-preview">
+
+            <div class="quiz-header">
+                <div>
+                    <span class="quiz-label">PRACTICE SESSION</span>
+                    <h3>Quick Aptitude Test</h3>
+                </div>
+
+                <div class="quiz-icon">
+                    <i data-lucide="brain-circuit"></i>
+                </div>
+            </div>
+
+            <div class="quiz-progress">
+                <div></div>
+            </div>
+
+            <p class="question-number">QUESTION 04 OF 20</p>
+
+            <h2>If 25% of a number is 60, what is the number?</h2>
+
+            <div class="answer-option">A. 120</div>
+            <div class="answer-option">B. 180</div>
+
+            <div class="answer-option selected">
+                <span>C. 240</span>
+                <i data-lucide="check-circle"></i>
+            </div>
+
+            <div class="answer-option">D. 300</div>
+
+            <div class="quiz-footer">
+                <span>
+                    <i data-lucide="clock-3"></i>
+                    00:45 remaining
+                </span>
+                <span>Question 4/20</span>
+            </div>
+
+        </div>
+
+        <!-- ACCURACY CARD -->
+        <div class="floating-card accuracy-card">
+
+            <div class="floating-icon green">
+                <i data-lucide="chart-no-axes-combined"></i>
+            </div>
+
+            <div>
+                <span>Accuracy Rate</span>
+                <h3>92%</h3>
+            </div>
+
+        </div>
+
+        <!-- STREAK CARD -->
+        <div class="floating-card streak-card">
+
+            <div class="floating-icon orange">
+                <i data-lucide="flame"></i>
+            </div>
+
+            <div>
+                <span>Practice Streak</span>
+                <h3>7 Days</h3>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- CATEGORIES SECTION -->
+<section class="categories" id="categories">
+
+    <p class="tagline">WHAT DO YOU WANT TO LEARN?</p>
+
+    <h2>Explore Our Categories</h2>
+
+    <div class="category-container">
+
+        <div class="category-card">
+
+            <div class="category-icon">
+                <i data-lucide="calculator"></i>
+            </div>
+
+            <h3>Quantitative Aptitude</h3>
+
+            <p>
+                Master mathematics, percentages, profit and loss,
+                time and work, and more.
+            </p>
+
+            <a href="#">
+                Explore Topics
+                <i data-lucide="arrow-up-right"></i>
+            </a>
+
+        </div>
+
+
+        <div class="category-card">
+
+            <div class="category-icon">
+                <i data-lucide="brain-circuit"></i>
+            </div>
+
+            <h3>Logical Reasoning</h3>
+
+            <p>
+                Improve analytical thinking, puzzles, series,
+                coding-decoding and reasoning.
+            </p>
+
+            <a href="#">
+                Explore Topics
+                <i data-lucide="arrow-up-right"></i>
+            </a>
+
+        </div>
+
+
+        <div class="category-card">
+
+            <div class="category-icon">
+                <i data-lucide="book-open"></i>
+            </div>
+
+            <h3>Verbal Ability</h3>
+
+            <p>
+                Improve grammar, vocabulary, comprehension
+                and communication skills.
+            </p>
+
+            <a href="#">
+                Explore Topics
+                <i data-lucide="arrow-up-right"></i>
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- WHY CHOOSE APTITUDEPRO SECTION -->
+
+<section class="features" id="features">
+
+    <div class="features-heading">
+
+        <p class="tagline">WHY CHOOSE APTITUDEPRO?</p>
+
+        <h2>Everything You Need to<br>
+            <span>Prepare for Success</span>
+        </h2>
+
+        <p class="features-description">
+            Build your aptitude skills with structured practice,
+            smart mock tests and detailed performance insights.
+        </p>
+
+    </div>
+
+
+    <div class="features-container">
+
+        <!-- FEATURE 1 -->
+
+        <div class="feature-card">
+
+            <div class="feature-icon purple-icon">
+                <i data-lucide="target"></i>
+            </div>
+
+            <h3>Practice by Topic</h3>
+
+            <p>
+                Focus on individual topics and strengthen
+                your quantitative, logical and verbal skills.
+            </p>
+
+            <a href="#categories">
+                Explore Categories
+                <i data-lucide="arrow-up-right"></i>
+            </a>
+
+        </div>
+
+
+        <!-- FEATURE 2 -->
+
+        <div class="feature-card">
+
+            <div class="feature-icon green-icon">
+                <i data-lucide="timer"></i>
+            </div>
+
+            <h3>Timed Mock Tests</h3>
+
+            <p>
+                Take timed tests and experience an exam-like
+                environment to improve your speed and accuracy.
+            </p>
+
+            <a href="#categories">
+                Start Practising
+                <i data-lucide="arrow-up-right"></i>
+            </a>
+
+        </div>
+
+
+        <!-- FEATURE 3 -->
+
+        <div class="feature-card">
+
+            <div class="feature-icon orange-icon">
+                <i data-lucide="chart-no-axes-combined"></i>
+            </div>
+
+            <h3>Track Your Progress</h3>
+
+            <p>
+                Monitor your test scores, accuracy and
+                learning progress through your dashboard.
+            </p>
+
+            <a href="#home">
+                Learn More
+                <i data-lucide="arrow-up-right"></i>
+            </a>
+
+        </div>
+
+
+        <!-- FEATURE 4 -->
+
+        <div class="feature-card">
+
+            <div class="feature-icon blue-icon">
+                <i data-lucide="lightbulb"></i>
+            </div>
+
+            <h3>Detailed Explanations</h3>
+
+            <p>
+                Understand every solution with clear
+                explanations and step-by-step reasoning.
+            </p>
+
+            <a href="#categories">
+                Explore Topics
+                <i data-lucide="arrow-up-right"></i>
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- INITIALIZE ALL LUCIDE ICONS -->
+<script>
+    lucide.createIcons();
+</script>
+
+
+    <head>
+        <link rel="stylesheet"
+      href="{{ url_for('static', filename='css/footer.css') }}">
+    </head>
+
+    {% include 'footer.html' %}
+
+</body>
+</html>

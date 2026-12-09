@@ -1,0 +1,44 @@
+[
+  {
+    "category": "quantitative",
+    "topic": "percentage",
+    "question": "A number is increased from 200 to 250. What is the percentage increase?",
+    "options": {
+      "A": "20%",
+      "B": "25%",
+      "C": "30%",
+      "D": "50%"
+    },
+    "answer": "B",
+    "explanation": "Increase = 250 - 200 = 50. Percentage increase = (50 / 200) × 100 = 25%.",
+    "difficulty": "easy"
+  },
+  {
+    "category": "reasoning",
+    "topic": "number-series",
+    "question": "Find the next number in the series: 3, 6, 12, 24, 48, ?",
+    "options": {
+      "A": "72",
+      "B": "84",
+      "C": "96",
+      "D": "108"
+    },
+    "answer": "C",
+    "explanation": "Each number is multiplied by 2. Therefore, 48 × 2 = 96.",
+    "difficulty": "easy"
+  },
+  {
+    "category": "verbal",
+    "topic": "synonyms-and-antonyms",
+    "question": "Choose the word that is closest in meaning to 'Abundant'.",
+    "options": {
+      "A": "Scarce",
+      "B": "Plentiful",
+      "C": "Limited",
+      "D": "Insufficient"
+    },
+    "answer": "B",
+    "explanation": "Abundant means existing in large quantities. Plentiful has the closest meaning.",
+    "difficulty": "easy"
+  }
+]

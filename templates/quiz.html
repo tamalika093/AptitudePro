@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz | AptitudePro</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/quiz.css') }}">
+</head>
+
+<body>
+
+<div class="quiz-page">
+
+    <header class="quiz-header">
+        <a href="/" class="logo">Aptitude<span>Pro</span></a>
+
+        <div class="quiz-header-info">
+            <span>{{ category_title }}</span>
+            <span class="mode-label">
+                {% if mode == "practice" %}
+                    Topic-wise Practice
+                {% else %}
+                    Comprehensive Test
+                {% endif %}
+            </span>
+        </div>
+    </header>
+
+    <main class="quiz-container">
+
+        <div class="quiz-topline">
+            <div>
+                <p class="eyebrow">YOUR ASSESSMENT</p>
+
+                <h1>
+                    {% if mode == "practice" %}
+                        Topic Practice
+                    {% else %}
+                        Comprehensive Test
+                    {% endif %}
+                </h1>
+            </div>
+
+            <div class="timer-box">
+                <i data-lucide="timer"></i>
+                <span id="timer">00:00</span>
+            </div>
+        </div>
+
+        <div class="progress-area">
+            <div class="progress-info">
+                <span id="questionCounter">Question 1 of {{ questions|length }}</span>
+                <span id="progressPercent">0% completed</span>
+            </div>
+
+            <div class="progress-track">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+        </div>
+
+        <form action="{{ url_for('submit_quiz') }}"
+              method="POST"
+              id="quizForm">
+
+            <input type="hidden" name="time_taken" id="timeTaken" value="0">
+
+            <div class="quiz-layout">
+
+                <section class="question-panel">
+
+                    {% for question in questions %}
+                    {% set question_index = loop.index0 %}
+                    {% set is_first = loop.first %}
+
+                    <div class="question-block"
+                         data-question="{{ question_index }}"
+                         {% if not is_first %}hidden{% endif %}>
+
+                        <div class="question-meta">
+                            <span class="question-tag">
+                                QUESTION {{ "%02d"|format(loop.index) }}
+                            </span>
+
+                            <span class="topic-tag">
+                                {{ question.topic|replace("-", " ")|title }}
+                            </span>
+                        </div>
+
+                        <h2>{{ question.question }}</h2>
+
+                        <div class="options-list">
+
+                            {% for key, option in question.options.items() %}
+
+                            <label class="option-card">
+
+                                <input
+                                    type="radio"
+                                    name="question_{{ question_index }}"
+                                    value="{{ key }}"
+                                    class="answer-input"
+                                >
+
+                                <span class="option-letter">{{ key }}</span>
+
+                                <span class="option-text">{{ option }}</span>
+
+                                <span class="option-check">
+                                    <i data-lucide="check"></i>
+                                </span>
+
+                            </label>
+
+                            {% endfor %}
+
+                        </div>
+
+                    </div>
+
+                    {% endfor %}
+
+                    <div class="question-actions">
+
+                        <button type="button"
+                                class="previous-btn"
+                                id="previousBtn"
+                                disabled>
+                            <i data-lucide="arrow-left"></i>
+                            Previous
+                        </button>
+
+                        <button type="button"
+                                class="next-btn"
+                                id="nextBtn">
+                            Next Question
+                            <i data-lucide="arrow-right"></i>
+                        </button>
+
+                        <button type="button"
+                                class="submit-btn"
+                                id="submitBtn"
+                                hidden>
+                            Submit Test
+                            <i data-lucide="check-circle"></i>
+                        </button>
+
+                    </div>
+
+                </section>
+
+                <aside class="question-sidebar">
+
+                    <div class="sidebar-card">
+
+                        <h3>Question Palette</h3>
+
+                        <p>Navigate between questions</p>
+
+                        <div class="question-palette" id="questionPalette">
+
+                            {% for question in questions %}
+
+                            <button type="button"
+                                    class="palette-number {% if loop.first %}active{% endif %}"
+                                    data-goto="{{ loop.index0 }}">
+                                {{ loop.index }}
+                            </button>
+
+                            {% endfor %}
+
+                        </div>
+
+                        <div class="palette-legend">
+
+                            <div>
+                                <span class="legend-dot answered"></span>
+                                Answered
+                            </div>
+
+                            <div>
+                                <span class="legend-dot unanswered"></span>
+                                Not answered
+                            </div>
+
+                            <div>
+                                <span class="legend-dot current"></span>
+                                Current
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <div class="sidebar-note">
+                        <i data-lucide="info"></i>
+                        <p>
+                            Your answers are saved when you submit the test.
+                            You can move between questions before submitting.
+                        </p>
+                    </div>
+
+                </aside>
+
+            </div>
+
+        </form>
+
+    </main>
+
+</div>
+
+
+<!-- SUBMISSION CONFIRMATION -->
+
+<div class="modal-overlay" id="submitModal" hidden>
+
+    <div class="confirm-modal">
+
+        <div class="modal-icon">
+            <i data-lucide="clipboard-check"></i>
+        </div>
+
+        <h2>Submit your test?</h2>
+
+        <p id="modalMessage">
+            Are you sure you want to submit your answers?
+        </p>
+
+        <div class="modal-actions">
+            <button type="button" id="cancelSubmit">
+                Continue Test
+            </button>
+
+            <button type="button" id="confirmSubmit">
+                Submit Test
+            </button>
+        </div>
+
+    </div>
+
+</div>
+
+
+<script src="https://unpkg.com/lucide@latest"></script>
+
+<script>
+    lucide.createIcons();
+
+    const form = document.getElementById("quizForm");
+    const blocks = [...document.querySelectorAll(".question-block")];
+    const paletteButtons = [...document.querySelectorAll(".palette-number")];
+
+    const previousBtn = document.getElementById("previousBtn");
+    const nextBtn = document.getElementById("nextBtn");
+    const submitBtn = document.getElementById("submitBtn");
+
+    const counter = document.getElementById("questionCounter");
+    const progressPercent = document.getElementById("progressPercent");
+    const progressFill = document.getElementById("progressFill");
+
+    const timerDisplay = document.getElementById("timer");
+    const timeTakenInput = document.getElementById("timeTaken");
+
+    const modal = document.getElementById("submitModal");
+    const modalMessage = document.getElementById("modalMessage");
+
+    let currentQuestion = 0;
+    let elapsedSeconds = 0;
+    let remainingSeconds = {{ duration }};
+    let submitted = false;
+
+    function isAnswered(index) {
+        return !!document.querySelector(
+            `input[name="question_${index}"]:checked`
+        );
+    }
+
+    function updatePalette() {
+
+        paletteButtons.forEach((button, index) => {
+
+            button.classList.toggle(
+                "active",
+                index === currentQuestion
+            );
+
+            button.classList.toggle(
+                "answered",
+                isAnswered(index)
+            );
+
+        });
+
+    }
+
+    function showQuestion(index) {
+
+        if (index < 0 || index >= blocks.length) return;
+
+        currentQuestion = index;
+
+        blocks.forEach((block, i) => {
+            block.hidden = i !== index;
+        });
+
+        previousBtn.disabled = index === 0;
+
+        nextBtn.hidden = index === blocks.length - 1;
+        submitBtn.hidden = index !== blocks.length - 1;
+
+        counter.textContent =
+            `Question ${index + 1} of ${blocks.length}`;
+
+        const completed = blocks.filter(
+            (_, i) => isAnswered(i)
+        ).length;
+
+        const percent = blocks.length
+            ? Math.round((completed / blocks.length) * 100)
+            : 0;
+
+        progressPercent.textContent = `${percent}% completed`;
+        progressFill.style.width = `${percent}%`;
+
+        updatePalette();
+
+    }
+
+    nextBtn.addEventListener("click", () => {
+
+        if (currentQuestion < blocks.length - 1) {
+            showQuestion(currentQuestion + 1);
+        }
+
+    });
+
+    previousBtn.addEventListener("click", () => {
+
+        if (currentQuestion > 0) {
+            showQuestion(currentQuestion - 1);
+        }
+
+    });
+
+    paletteButtons.forEach(button => {
+
+        button.addEventListener("click", () => {
+            showQuestion(Number(button.dataset.goto));
+        });
+
+    });
+
+    document.querySelectorAll(".answer-input").forEach(input => {
+
+        input.addEventListener("change", () => {
+            showQuestion(currentQuestion);
+        });
+
+    });
+
+
+    // Submission confirmation
+
+    function submitConfirmation() {
+
+        const unanswered = blocks.filter(
+            (_, index) => !isAnswered(index)
+        ).length;
+
+        if (unanswered > 0) {
+
+            modalMessage.textContent =
+                `You have ${unanswered} unanswered question(s). Do you still want to submit?`;
+
+        } else {
+
+            modalMessage.textContent =
+                "You have answered every question. Are you ready to submit?";
+
+        }
+
+        modal.hidden = false;
+
+    }
+
+    submitBtn.addEventListener("click", submitConfirmation);
+
+    document.getElementById("cancelSubmit").addEventListener("click", () => {
+        modal.hidden = true;
+    });
+
+    document.getElementById("confirmSubmit").addEventListener("click", () => {
+        finishQuiz();
+    });
+
+
+    // Finish quiz
+
+    function finishQuiz() {
+
+        if (submitted) return;
+
+        submitted = true;
+
+        timeTakenInput.value = elapsedSeconds;
+
+        form.submit();
+
+    }
+
+
+    // Countdown timer
+
+    function updateTimer() {
+
+        const minutes = Math.floor(remainingSeconds / 60);
+        const seconds = remainingSeconds % 60;
+
+        timerDisplay.textContent =
+            `${String(minutes).padStart(2, "0")}:${String(seconds).padStart(2, "0")}`;
+
+        if (remainingSeconds <= 60) {
+            timerDisplay.classList.add("timer-warning");
+        }
+
+        if (remainingSeconds <= 0) {
+            finishQuiz();
+            return;
+        }
+
+        remainingSeconds--;
+        elapsedSeconds++;
+
+    }
+
+    updateTimer();
+
+    const timerInterval = setInterval(() => {
+
+        if (submitted) {
+            clearInterval(timerInterval);
+            return;
+        }
+
+        updateTimer();
+
+    }, 1000);
+
+
+    // Warn before leaving an active quiz
+
+    window.addEventListener("beforeunload", function(event) {
+
+        if (!submitted) {
+            event.preventDefault();
+            event.returnValue = "";
+        }
+
+    });
+
+
+    // Initial question
+
+    showQuestion(0);
+
+</script>
+
+</body>
+</html>

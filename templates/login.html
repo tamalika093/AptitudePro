@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | AptitudePro</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/auth.css') }}">
+</head>
+<body>
+
+<div class="auth-container">
+
+    <div class="auth-card">
+
+        <a href="/" class="logo">Aptitude<span>Pro</span></a>
+
+        <h1>Welcome Back!</h1>
+        <p class="subtitle">Login to continue your learning journey.</p>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% for category, message in messages %}
+                <div class="message {{ category }}">{{ message }}</div>
+            {% endfor %}
+        {% endwith %}
+
+        <form method="POST">
+
+            <label>Email Address</label>
+            <input type="email" name="email" placeholder="Enter your email" autocomplete="email" required>
+
+            <label>Password</label>
+            <input type="password" name="password" placeholder="Enter your password" autocomplete="current-password" required>
+
+            <button type="submit">Login to Account</button>
+
+        </form>
+
+        <p class="switch-page">
+            Don't have an account?
+            <a href="{{ url_for('register') }}">Register</a>
+        </p>
+
+        <a href="/" class="back-home">← Back to Home</a>
+
+    </div>
+
+</div>
+
+</body>
+</html>

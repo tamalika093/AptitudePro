@@ -1,0 +1,30 @@
+# Python virtual environments
+venv/
+.venv/
+env/
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Databases - never upload personal database
+*.db
+*.sqlite
+*.sqlite3
+
+# Backups
+backups/
+
+# Secrets and environment variables
+.env
+.env.*
+.flaskenv
+
+# IDE and operating system files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log

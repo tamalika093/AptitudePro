@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{{ mode }} | AptitudePro</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/category.css') }}">
+</head>
+<body>
+
+<div class="category-page">
+
+    <nav class="category-nav">
+        <a href="/" class="logo">Aptitude<span>Pro</span></a>
+
+        <div class="nav-links">
+            <a href="{{ url_for('dashboard') }}">Dashboard</a>
+            <a href="{{ url_for('logout') }}" class="nav-logout">Logout</a>
+        </div>
+    </nav>
+
+    <main class="coming-soon-container">
+
+        <div class="coming-soon-icon">
+            <i data-lucide="construction"></i>
+        </div>
+
+        <p class="section-label">COMING SOON</p>
+
+        <h1>{{ mode }}</h1>
+
+        <p class="coming-soon-description">
+            {% if topic_name %}
+                Your {{ topic_name }} practice section is being prepared.
+            {% else %}
+                Your {{ category_name }} Comprehensive Test is being prepared.
+            {% endif %}
+        </p>
+
+        <p class="coming-soon-note">
+            We're working on the question bank and assessment system.
+            This section will be available soon.
+        </p>
+
+        <a href="{{ url_for('dashboard') }}" class="primary-link">
+            Back to Dashboard
+        </a>
+
+    </main>
+
+</div>
+
+<script src="https://unpkg.com/lucide@latest"></script>
+<script>
+    lucide.createIcons();
+</script>
+
+</body>
+</html>

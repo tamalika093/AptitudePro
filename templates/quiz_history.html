@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz History | AptitudePro</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/quiz.css') }}">
+</head>
+
+<body>
+
+<header class="quiz-header">
+    <a href="/" class="logo">Aptitude<span>Pro</span></a>
+    <a href="{{ url_for('dashboard') }}" class="back-dashboard">Dashboard</a>
+</header>
+
+<main class="result-container">
+
+    <p class="eyebrow">YOUR LEARNING JOURNEY</p>
+    <h1 style="font-family: 'Plus Jakarta Sans', sans-serif;">Quiz History</h1>
+
+    <p style="color: #818ba1; font-size: 13px; margin-top: 8px;">
+        Review your previous practice sessions and test performance.
+    </p>
+
+    {% if results %}
+
+    <div style="margin-top: 25px; display: grid; gap: 13px;">
+
+        {% for result in results %}
+
+        <article class="review-card"
+                 style="display: flex; justify-content: space-between; align-items: center; gap: 20px;">
+
+            <div>
+                <h3 style="margin-bottom: 7px;">
+                    {{ result.category|title|replace("Quantitative", "Quantitative Aptitude")|replace("Reasoning", "Logical Reasoning")|replace("Verbal", "Verbal Ability") }}
+                </h3>
+
+                <p style="color: #818ba1; font-size: 11px;">
+                    {% if result.mode == "practice" %}
+                        Topic-wise Practice
+                    {% else %}
+                        Comprehensive Test
+                    {% endif %}
+
+                    {% if result.topic %}
+                        · {{ result.topic|replace("-", " ")|title }}
+                    {% endif %}
+                </p>
+
+                <p style="color: #a0a7b6; font-size: 10px; margin-top: 8px;">
+                    {{ result.completed_at }}
+                </p>
+            </div>
+
+            <div style="text-align: right; flex-shrink: 0;">
+                <strong style="font-size: 21px; color: #7165e8;">
+                    {{ result.percentage }}%
+                </strong>
+
+                <p style="font-size: 10px; color: #818ba1; margin-top: 5px;">
+                    {{ result.score }}/{{ result.total_questions }} correct
+                </p>
+            </div>
+
+        </article>
+
+        {% endfor %}
+
+    </div>
+
+    {% else %}
+
+    <section class="result-summary" style="margin-top: 30px;">
+
+        <div class="result-icon">
+            <i data-lucide="clipboard-list"></i>
+        </div>
+
+        <h2>No quiz attempts yet</h2>
+
+        <p style="color: #818ba1; font-size: 12px; margin-top: 10px;">
+            Complete your first practice session to see your results here.
+        </p>
+
+        <a href="{{ url_for('dashboard') }}"
+           class="result-primary-btn"
+           style="margin-top: 22px;">
+            Explore Categories
+        </a>
+
+    </section>
+
+    {% endif %}
+
+</main>
+
+<script src="https://unpkg.com/lucide@latest"></script>
+<script>
+    lucide.createIcons();
+</script>
+
+</body>
+</html>

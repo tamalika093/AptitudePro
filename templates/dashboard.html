@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard | AptitudePro</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/auth.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/category.css') }}">
+</head>
+<body>
+
+<div class="dashboard-container">
+
+    <nav class="dashboard-nav">
+        <a href="/" class="logo">Aptitude<span>Pro</span></a>
+        <a href="{{ url_for('quiz_history') }}">Quiz History</a>
+        <a href="{{ url_for('logout') }}" class="logout-btn">Logout</a>
+    </nav>
+
+    <main class="dashboard-content">
+
+        <p class="tagline">STUDENT DASHBOARD</p>
+
+        <h1>Welcome, {{ name }}!</h1>
+
+        <p class="subtitle">
+            Choose a category and continue your aptitude preparation.
+        </p>
+
+        <div class="dashboard-grid">
+
+            <div class="dashboard-card">
+                <i data-lucide="calculator"></i>
+                <h3>Quantitative Aptitude</h3>
+                <p>Improve your mathematical and numerical problem-solving skills.</p>
+                <a href="{{ url_for('category_page', category='quantitative') }}">Explore Category</a>
+            </div>
+
+            <div class="dashboard-card">
+                <i data-lucide="brain-circuit"></i>
+                <h3>Logical Reasoning</h3>
+                <p>Develop your analytical thinking and logical reasoning abilities.</p>
+                <a href="{{ url_for('category_page', category='reasoning') }}">Explore Category</a>
+            </div>
+
+            <div class="dashboard-card">
+                <i data-lucide="book-open"></i>
+                <h3>Verbal Ability</h3>
+                <p>Strengthen your English grammar, vocabulary and comprehension.</p>
+                <a href="{{ url_for('category_page', category='verbal') }}">Explore Category</a>
+            </div>
+
+        </div>
+
+    </main>
+
+</div>
+
+<script src="https://unpkg.com/lucide@latest"></script>
+<script>
+    lucide.createIcons();
+</script>
+
+</body>
+</html>
